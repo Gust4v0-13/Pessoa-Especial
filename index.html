@@ -4,26 +4,149 @@
   <meta charset="UTF-8">
   <title>Para o Amor da Minha Vida ❤️</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    #tela-entrada {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    #btn-entrar {
+      background: #e85d7a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 40px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #btn-entrar:hover {
+      background: #cf4a68;
+    }
+
+    #player-spotify {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 300px;
+      border-radius: 12px;
+      display: none;
+      z-index: 999;
+    }
+  </style>
 </head>
-<div class="container">
+<body>
 
-  <div class="bloco">
-    <h2>💖 Primeiro dia</h2>
-    <p>Desde o dia que te conheci, tudo mudou na minha vida...</p>
+  <!-- Corações caindo -->
+  <div id="tela-entrada">
+    <div style="font-size: 48px">♡</div>
+    <p style="font-size: 22px; font-weight: 500;">Tenho algo especial para você</p>
+    <button id="btn-entrar" onclick="entrar()">Entrar ♡</button>
   </div>
 
-  <div class="bloco">
-    <h2>🌹 O que sinto por você</h2>
-    <p>Você é a pessoa mais especial que já apareceu na minha vida...</p>
+  <!-- Conteúdo principal -->
+  <div id="conteudo" style="display: none;">
+
+    <div style="text-align: center; margin: 2rem 0; padding: 1rem;">
+      <h1>Para Almeida, com amor<br>Gustavo</h1>
+    </div>
+
+    <div class="container">
+      <div class="bloco">
+        <h2>💖 Primeiro dia</h2>
+        <p>Desde o primeiro dia em que te vi, algo em mim mudou de um jeito que eu nunca tinha sentido antes. Não foi só um momento comum… foi como se o mundo tivesse parado por alguns segundos só pra me mostrar que você seria alguém especial na minha vida. Eu não imaginava tudo que ainda viria, mas no fundo eu já sentia que aquele dia não seria qualquer dia — seria o começo de algo lindo. E foi. Foi o começo da melhor parte da minha história.</p>
+      </div>
+
+      <div class="bloco">
+        <h2>🌹 O que sinto por você</h2>
+        <p>O que eu sinto por você é difícil de explicar, porque não cabe só em palavras. É um sentimento que cresce a cada dia, em cada conversa, em cada risada, em cada momento ao seu lado. Você me traz paz, me faz sorrir sem motivo e transforma dias comuns em momentos especiais. Estar com você é leve, é verdadeiro, é tudo o que eu sempre procurei sem nem saber. Eu te amo de um jeito sincero, intenso e simples ao mesmo tempo — e é você quem faz tudo isso ter sentido.</p>
+      </div>
+
+      <div class="bloco">
+        <h2>💍 Futuro</h2>
+        <p>Quando eu penso no futuro, é impossível não te imaginar nele. Eu quero viver muitos momentos ao seu lado, construir memórias, realizar sonhos e enfrentar tudo juntos, sempre de mãos dadas. Quero continuar te fazendo sorrir, te apoiar em tudo e estar presente em cada fase da sua vida. Se hoje já é tão bom ter você comigo, eu só consigo imaginar o quanto ainda podemos viver juntos. Porque, mais do que qualquer coisa, eu quero que o nosso "pra sempre" comece agora… e nunca tenha fim.</p>
+      </div>
+    </div>
+
+    <!-- Mensagem final -->
+    <div style="text-align: center; padding: 3rem 1rem 4rem;">
+    <p style="font-size: 1.3rem; color: white; margin-bottom: 1.5rem; text-shadow: 0 1px 4px rgba(0,0,0,0.2);">
+      E no final, tudo o que eu quero é você. ❤️
+    </p>
+    <button onclick="euTeAmo()" style="background: white; color: #e85d7a; border: none; border-radius: 50px; padding: 16px 48px; font-size: 1.2rem; font-weight: 500; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      💌 Eu te amo
+    </button>
   </div>
 
-  <div class="bloco">
-    <h2>💍 Futuro</h2>
-    <p>Quero viver muitos momentos ao seu lado ainda...</p>
   </div>
 
-</div>
-<iframe width="0" height="0"
-src="https://www.youtube.com/embed/RDeYBw6Cl4ico?autoplay=1&loop=1&playlist=RDeYBw6Cl4ico"
-frameborder="0" allow="autoplay"></iframe>
+  <!-- Player do Spotify -->
+  <iframe id="player-spotify"
+    src=""
+    height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+
+  <script>
+    function criarCoracao() {
+      const coracao = document.createElement('div');
+      coracao.classList.add('coracao');
+      coracao.innerHTML = '❤️';
+      coracao.style.left = Math.random() * 100 + 'vw';
+      coracao.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      coracao.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+      document.body.appendChild(coracao);
+      setTimeout(() => coracao.remove(), 6000);
+    }
+
+    setInterval(criarCoracao, 150);
+
+    function entrar() {
+      document.getElementById('player-spotify').src =
+        'https://open.spotify.com/embed/track/7KA4W4McWYRpgf0fWsJZWB?utm_source=generator';
+      document.getElementById('player-spotify').style.display = 'block';
+      document.getElementById('tela-entrada').style.display = 'none';
+      document.getElementById('conteudo').style.display = 'block';
+
+      const cores = ['#ff4e50', '#fad0c4', '#ff9a9e', '#fff', '#e85d7a', '#ffb347'];
+      for (let i = 0; i < 120; i++) {
+        setTimeout(() => {
+          const c = document.createElement('div');
+          c.classList.add('confete');
+          c.style.left = Math.random() * 100 + 'vw';
+          c.style.background = cores[Math.floor(Math.random() * cores.length)];
+          c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+          c.style.width = (Math.random() * 8 + 6) + 'px';
+          c.style.height = (Math.random() * 8 + 6) + 'px';
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4000);
+        }, i * 30);
+      }
+    }
+
+    function euTeAmo() {
+  const cores = ['#ff4e50', '#fad0c4', '#ff9a9e', '#fff', '#e85d7a', '#ffb347'];
+  for (let i = 0; i < 120; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.classList.add('confete');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = cores[Math.floor(Math.random() * cores.length)];
+      c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+      c.style.width = (Math.random() * 8 + 6) + 'px';
+      c.style.height = (Math.random() * 8 + 6) + 'px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+}
+  </script>
+
+</body>
 </html>
